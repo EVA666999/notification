@@ -38,25 +38,6 @@
    ```json
    { "status": "sent", "channel": "telegram" }
    ```
-
-## Настройка `env`
-```env
-TELEGRAM_BOT_TOKEN=...
-EMAIL_HOST=...
-EMAIL_HOST_USER=...
-EMAIL_HOST_PASSWORD=...
-SMSC_LOGIN=...
-SMSC_PASSWORD=...
-NOTIFICATIONS_DEFAULT_PHONE=79991234567
-TELEGRAM_CHAT_ID=123456789
-```
-
-## API Summary
-- `POST /api/register/` – создать пользователя, получить JWT
-- `POST /api/token/` / `POST /api/token/refresh/` – стандартные JWT endpoints
-- `POST /api/send/{email|telegram|sms}/` – отправка с fallback
-- `GET /api/notifications/` – список уведомлений пользователя
-
 ## Стек и структура
 ```
 notifications/
@@ -72,4 +53,3 @@ notifications/
 - SMS – smsc.ru
 - Fallback: email → telegram → sms; если один канал упал, автоматически пробуем следующий
 
-Готово: зарегистрируйтесь, получите токен, отправьте уведомление – убедитесь, что письмо/сообщение приходит хотя бы по одному каналу.
